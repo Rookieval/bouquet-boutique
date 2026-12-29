@@ -1,6 +1,6 @@
 // Letter and envelope designs, plus the opening sequence.
 const WAXES = [['Cherry', '#b8283f'], ['Gold', '#c99a2e'], ['Plum', '#7a4a75'], ['Sage', '#6f8f4e']];
-const SEALS = ['♥', '★', '✿', '♫', '☘', '☾'];
+const SEALS = ['♥', '★', '✿', '☘', '☾'];
 const FONTS = [['Handwritten', 'Gaegu'], ['Storybook', '"Mountains of Christmas"']];
 const letter = { to: '', msg: '', from: '', env: 4, paper: 0, wax: 0, seal: 0, font: 0 };
 const url = i => `url(${tile(i).toDataURL()})`;
