@@ -20,5 +20,5 @@ Anyone with a link can read its note: it is encoded, not encrypted.
 ## Files
 `js/`: `flower`, `decor` and `patterns` draw things; `main` handles editing and controls; `history` is undo; `envelope`, `unwrap` and `share` are the friend's experience.
 
-## Run it
-Open `index.html` in a current browser, or enable GitHub Pages (Settings, Pages, deploy from `main`, root).
+## Link
+https://rookieval.github.io/bouquet-boutique/
