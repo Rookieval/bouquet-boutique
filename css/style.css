@@ -51,3 +51,5 @@ input:not([type=range]),textarea{width:100%;font:1.15rem Gaegu,cursive;color:inh
 @keyframes unfold{from{transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #gift{max-height:74%}
+
+#link[hidden] + #shorten { display: none; }
