@@ -27,28 +27,9 @@ for (const id of ['to', 'msg', 'from']) $(id).oninput = e => { letter[id] = e.ta
 $('share').onclick = async () => {
   const url = location.href.split('#')[0] + '#b=' + await encode({ b: state, l: letter });
   $('link').value = url; $('link').hidden = false;
-  copy(url, location.hostname.endsWith('github.io') ? '' : ' Friends can only open it once the site is on GitHub Pages.');
-};
-
-async function copy(url, note = '') {
+  const note = location.hostname.endsWith('github.io') ? '' : ' Friends can only open it once the site is on GitHub Pages.';
   try { await navigator.clipboard.writeText(url); $('status').textContent = 'Link copied.' + note; }
   catch { $('link').select(); $('status').textContent = 'Copy the link above.' + note; }
-}
-
-// Only runs on request: is.gd receives the whole link, note included.
-$('shorten').onclick = async () => {
-  const long = $('link').value;
-  if (long.startsWith('https://is.gd/')) return copy(long);
-  $('shorten').disabled = true;
-  $('status').textContent = 'Shortening…';
-  try {
-    const res = await fetch('https://is.gd/create.php?format=json&url=' + encodeURIComponent(long), { signal: AbortSignal.timeout(6000) });
-    const { shorturl } = await res.json();
-    if (!shorturl) throw new Error('no short link');
-    // Skip if the letter changed while waiting.
-    if (!$('link').hidden && $('link').value === long) { $('link').value = shorturl; await copy(shorturl); }
-  } catch { $('status').textContent = 'Could not shorten. The long link still works.'; }
-  $('shorten').disabled = false;
 };
 
 $('preview').onclick = giftScreen;
