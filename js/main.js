@@ -47,8 +47,12 @@ const set = (key, i) => { state[key] = i; commit(); };
 function options() {
   chips($('tabs'), ['Flowers', 'Greenery', 'Wrap', 'Extras'], i => i === tab, i => { tab = i; options(); });
   const box = $('options'), off = () => false;
-  if (tab === 0) chips(box, PLANTS.slice(0, 6).map(p => '+ ' + p.name), off, addPlant);
-  if (tab === 1) chips(box, PLANTS.slice(6).map(p => '+ ' + p.name), off, i => addPlant(i + 6));
+  if (tab < 2) {
+    // Flowers or greenery, with the marigold listed first.
+    const kinds = PLANTS.map((p, t) => t).filter(t => !PLANTS[t].green === (tab === 0))
+      .sort((a, b) => (PLANTS[b].name === 'Marigold') - (PLANTS[a].name === 'Marigold'));
+    chips(box, kinds.map(t => '+ ' + PLANTS[t].name), off, i => addPlant(kinds[i]));
+  }
   if (tab === 2) {
     const n = WRAPS.length;
     chips(box, [...WRAPS, ...RIBBONS.map(r => r[0] + ' ribbon')],

@@ -31,7 +31,9 @@ const PLANTS = [
   { name: 'Lily', layers: [[6, .9, .22, 0xfbe3ec, .25]], centre: [6, 0xc9774f] },
   { name: 'Eucalyptus', green: [9, .28, .2, 0xa9c4a2] },
   { name: 'Fern', green: [18, .42, .08, 0x8fae55] },
-  { name: 'Baby’s breath', green: [22, 0, 0, 0xffffff] }
+  { name: 'Baby’s breath', green: [22, 0, 0, 0xffffff] },
+  // Added last so the numbers saved in existing gift links stay the same.
+  { name: 'Marigold', layers: [[14, .62, .22, 0xf28c18, .35], [13, .52, .21, 0xfaa61a, .8], [11, .42, .19, 0xf28c18, 1.4], [9, .31, .17, 0xfaa61a, 2.4], [6, .2, .13, 0xfbbc2c, 4]] }
 ];
 
 function createPlant(type) {
