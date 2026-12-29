@@ -10,7 +10,7 @@ Build a hand-drawn 3D bouquet, write a note, and send both to a faraway friend a
 - The friend opens a gift box, then breaks the seal to read the note
 
 ## Technical decisions
-- **No build step or backend.** Plain HTML, CSS and JavaScript with Three.js from a CDN, so GitHub Pages can host it.
+- **No build step or backend.** Plain HTML, CSS and JavaScript with Three.js and the fonts kept in `vendor/`, so GitHub Pages can host it.
 - **Procedural art.** Flowers and papers are drawn in code, so there are no model or image files to load.
 - **The link is the database.** The gift is JSON, deflate-compressed and base64url-encoded after `#`, which the browser does not send to the server. Incoming values are clamped and text is inserted with `textContent`.
 - **Undo** keeps whole JSON snapshots, which is simple and cheap because the state is small.
