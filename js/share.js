@@ -24,10 +24,24 @@ function clean({ b, l }) {
 
 for (const id of ['to', 'msg', 'from']) $(id).oninput = e => { letter[id] = e.target.value; $('link').hidden = true; };
 
+// is.gd sees the whole link, note included. If it fails, the long link still works.
+async function shorten(long) {
+  try {
+    const res = await fetch('https://is.gd/create.php?format=json&url=' + encodeURIComponent(long), { signal: AbortSignal.timeout(6000) });
+    return (await res.json()).shorturl || long;
+  } catch { return long; }
+}
+
 $('share').onclick = async () => {
-  const url = location.href.split('#')[0] + '#b=' + await encode({ b: state, l: letter });
+  $('share').disabled = true;
+  $('link').hidden = true;
+  $('status').textContent = 'Making your link…';
+  const long = location.href.split('#')[0] + '#b=' + await encode({ b: state, l: letter });
+  const online = location.hostname.endsWith('github.io');
+  const url = online ? await shorten(long) : long;
+  $('share').disabled = false;
   $('link').value = url; $('link').hidden = false;
-  const note = location.hostname.endsWith('github.io') ? '' : ' Friends can only open it once the site is on GitHub Pages.';
+  const note = !online ? ' Friends can only open it once the site is on GitHub Pages.' : url === long ? ' (Shortener unavailable, so this is the full link.)' : '';
   try { await navigator.clipboard.writeText(url); $('status').textContent = 'Link copied.' + note; }
   catch { $('link').select(); $('status').textContent = 'Copy the link above.' + note; }
 };
