@@ -1,6 +1,7 @@
 # Bouquet Boutique
 
 Build a hand-drawn 3D bouquet, write a note, and send both to a faraway friend as a link.
+Names are typed by the sender and aren't verified. Only open gifts from people you trust.
 
 ## Features
 - 6 flowers and 3 kinds of greenery: add, drag, turn, resize, delete and undo
