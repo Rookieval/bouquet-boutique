@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bouquet Boutique</title>
+<meta name="claude:search" content="A hand-drawn 3D bouquet maker. Pick flowers, greenery, wrapping, ribbon, accessories and a background, write a note in a custom envelope, and share it as a link your friend unwraps.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Mountains+of+Christmas:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<h1 id="title">Bouquet Boutique</h1>
+<canvas id="stage" aria-label="3D bouquet"></canvas>
+
+<section id="menu" class="screen card">
+  <p class="big">Bouquet Boutique</p>
+  <p>Pick flowers, wrap them up, and tuck in a note for a faraway friend. ♡</p>
+  <button id="start">Start</button>
+</section>
+
+<section id="build" class="screen card" hidden>
+  <nav id="tabs" class="row"></nav>
+  <div id="options" class="chips"></div>
+  <div id="edit" hidden>
+    <label>Turn <input id="turn" type="range" min="-3.14" max="3.14" step="0.05"></label>
+    <label>Size <input id="size" type="range" min="0.6" max="1.5" step="0.05"></label>
+  </div>
+  <div class="row"><button id="del">Delete</button><button id="undo">Undo</button><button id="toNote">Write note</button></div>
+</section>
+
+<section id="note" class="screen card" hidden>
+  <input id="to" maxlength="30" placeholder="To" aria-label="To">
+  <textarea id="msg" maxlength="400" rows="4" placeholder="Your message" aria-label="Your message"></textarea>
+  <input id="from" maxlength="30" placeholder="From" aria-label="From">
+  <div id="envs" class="chips swipe"></div>
+  <div id="papers" class="chips swipe"></div>
+  <div id="waxes" class="chips swipe"></div>
+  <div id="seals" class="chips swipe"></div>
+  <div id="fonts" class="chips swipe"></div>
+  <div class="row"><button id="back">Back</button><button id="preview">Preview</button><button id="share">Make link</button></div>
+  <input id="link" readonly hidden aria-label="Share link">
+  <p id="status" aria-live="polite"></p>
+</section>
+
+<section id="gift" class="screen card" hidden>
+  <p id="giftText" class="big"></p>
+  <button id="envelope" aria-label="Break the seal and open the envelope" hidden><span class="back"></span><span class="sheet"></span><span class="front"></span><span class="flap"></span><span class="wax"><i></i><i></i></span></button>
+  <div id="letter" hidden><div><p id="lTo"></p><p id="lMsg"></p><p id="lFrom"></p></div></div>
+  <div class="row"><button id="unwrap">Unwrap</button><button id="again" hidden>Make your own</button></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/history.js"></script>
+<script src="js/patterns.js"></script>
+<script src="js/flower.js"></script>
+<script src="js/decor.js"></script>
+<script src="js/main.js"></script>
+<script src="js/envelope.js"></script>
+<script src="js/unwrap.js"></script>
+<script src="js/share.js"></script>
+</body></html>
